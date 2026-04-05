@@ -1,0 +1,29 @@
+@extends('layouts.app')
+
+@section('content')
+<div style="max-width:400px; margin: 3rem auto;">
+    <div class="card">
+        <h2 style="margin-bottom:1.5rem; text-align:center">Login</h2>
+
+        @if($errors->any())
+            <div class="alert-erro">{{ $errors->first() }}</div>
+        @endif
+
+        <form action="{{ route('login') }}" method="POST">
+            @csrf
+
+            <label>Email</label>
+            <input type="email" name="email" value="{{ old('email') }}" required>
+
+            <label>Senha</label>
+            <input type="password" name="senha" required>
+
+            <button type="submit" class="btn btn-primary" style="width:100%">Entrar</button>
+        </form>
+
+        <p style="text-align:center; margin-top:1rem">
+            Não tem conta? <a href="{{ route('cadastro') }}">Cadastre-se</a>
+        </p>
+    </div>
+</div>
+@endsection
